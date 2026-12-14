@@ -367,7 +367,24 @@ function render() {
 
     } else {
         for (const t of matching) {
-            results.append(makeEntry(t));
+            const article = document.createElement('article');
+            article.className = 'entry';
+
+            const heading = document.createElement('h2');
+
+            if (typeof t.id === 'string' && t.id.length > 0) {
+                const link = document.createElement('a');
+
+                link.href = '?id=' + encodeURIComponent(t.id);
+                link.textContent = t.name;
+
+                heading.append(link);
+            } else {
+                heading.textContent = t.name;
+            }
+
+            article.append(heading);
+            results.append(article);
         }
     }
 }
